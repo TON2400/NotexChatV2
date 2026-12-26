@@ -159,9 +159,9 @@ export function ChatRoom({
 
   return (
     <section className="flex h-[calc(100dvh-58px)] min-h-0 flex-col sm:h-[calc(100dvh-64px)]">
-      <header className="flex items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--paper)] px-4 py-3.5 sm:px-6 lg:px-[30px] lg:py-[18px]">
+      <header className="flex items-center justify-between gap-3 border-b border-[var(--line)] bg-white px-4 py-3.5 sm:px-6 lg:px-[30px] lg:py-[18px]">
         <div className="flex min-w-0 items-center gap-3">
-          <span className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full bg-[var(--avatar-bg)] text-[13px] font-extrabold text-[var(--accent)]">
+          <span className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full bg-[#dfe6ff] text-[13px] font-extrabold text-[var(--accent)]">
             {conversationType === "global" ? "#" : title.slice(0, 1).toUpperCase()}
           </span>
           <div className="min-w-0">
@@ -214,14 +214,14 @@ export function ChatRoom({
                     own ? "ml-auto flex-row-reverse" : ""
                   }`}
                 >
-                  <span className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full bg-[var(--avatar-bg)] text-[13px] font-extrabold text-[var(--accent)]">
+                  <span className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full bg-[#dfe6ff] text-[13px] font-extrabold text-[var(--accent)]">
                     {(message.sender_name || "?").slice(0, 1).toUpperCase()}
                   </span>
                   <div
                     className={`max-w-full px-3 py-2.5 shadow-[0_2px_8px_#18213a08] ${
                       own
                         ? "rounded-[14px_14px_4px_14px] border border-[var(--accent)] bg-[var(--accent)] text-white"
-                        : "rounded-[14px_14px_14px_4px] border border-[var(--line)] bg-[var(--paper)]"
+                        : "rounded-[14px_14px_14px_4px] border border-[var(--line)] bg-white"
                     }`}
                   >
                     <div
@@ -256,7 +256,7 @@ export function ChatRoom({
         )}
       </div>
 
-      <div className="border-t border-[var(--line)] bg-[var(--paper)] px-4 pt-3 pb-[calc(14px+env(safe-area-inset-bottom))] sm:px-7 lg:px-[max(16px,calc((100%-760px)/2))]">
+      <div className="border-t border-[var(--line)] bg-white px-4 pt-3 pb-[calc(14px+env(safe-area-inset-bottom))] sm:px-7 lg:px-[max(16px,calc((100%-760px)/2))]">
         <form onSubmit={send} className="flex items-end gap-2.5">
           <textarea
             aria-label="ข้อความ"
@@ -265,7 +265,7 @@ export function ChatRoom({
             onKeyDown={onKeyDown}
             maxLength={2000}
             placeholder="เขียนข้อความ..."
-            className="min-h-[44px] max-h-[120px] min-w-0 flex-1 resize-y rounded-xl border border-[var(--input-border)] bg-[var(--paper)] px-3 py-2.5 text-[var(--ink)] outline-none focus:border-[var(--accent)] focus:shadow-[0_0_0_3px_#3157d526]"
+            className="min-h-[44px] max-h-[120px] min-w-0 flex-1 resize-y rounded-xl border border-[#dfe3ec] px-3 py-2.5 outline-none focus:border-[var(--accent)] focus:shadow-[0_0_0_3px_#3157d51a]"
           />
           <button
             type="submit"

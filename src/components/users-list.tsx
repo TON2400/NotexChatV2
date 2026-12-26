@@ -35,7 +35,7 @@ export function UsersList({ users }: { users: PublicProfile[] }) {
     <>
       {error && <p className="form-error mb-4">{error}</p>}
       {users.length === 0 ? (
-        <p className="rounded-xl border border-[var(--line)] bg-[var(--paper)] p-6 text-center text-sm text-[var(--muted)]">
+        <p className="rounded-xl border border-[var(--line)] bg-white p-6 text-center text-sm text-[var(--muted)]">
           ยังไม่มีผู้ใช้งานคนอื่นในระบบ
         </p>
       ) : (
@@ -46,9 +46,9 @@ export function UsersList({ users }: { users: PublicProfile[] }) {
               type="button"
               disabled={openingId !== null}
               onClick={() => openConversation(user.id)}
-              className="flex items-center gap-3 rounded-xl border border-[var(--line)] bg-[var(--paper)] p-4 text-left transition hover:border-[var(--accent)]"
+              className="flex items-center gap-3 rounded-xl border border-[var(--line)] bg-white p-4 text-left transition hover:border-[#b9c5ef] hover:shadow-[0_5px_18px_#26345c0c]"
             >
-              <span className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full bg-[var(--avatar-bg)] text-[var(--accent)]">
+              <span className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full bg-[#dfe6ff] text-[var(--accent)]">
                 <UserRound size={16} />
               </span>
               <span className="min-w-0">

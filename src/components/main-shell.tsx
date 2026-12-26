@@ -69,7 +69,7 @@ export function MainShell({ profile, globalId, conversations, children }: Props)
 
       {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-30 flex min-h-[100dvh] w-[min(320px,84vw)] flex-col overflow-y-auto border-r border-[var(--line)] bg-[var(--paper)] shadow-[14px_0_40px_#17203322] transition-transform duration-200 lg:static lg:w-auto lg:translate-x-0 lg:shadow-none ${
+        className={`fixed inset-y-0 left-0 z-30 flex min-h-[100dvh] w-[min(320px,84vw)] flex-col overflow-y-auto border-r border-[var(--line)] bg-white shadow-[14px_0_40px_#17203322] transition-transform duration-200 lg:static lg:w-auto lg:translate-x-0 lg:shadow-none ${
           mobileOpen ? "translate-x-0" : "-translate-x-[105%]"
         }`}
       >
@@ -84,7 +84,7 @@ export function MainShell({ profile, globalId, conversations, children }: Props)
             type="button"
             aria-label="ปิดเมนู"
             onClick={closeMobile}
-            className="grid h-9 w-9 place-items-center rounded-[9px] text-[var(--ink)] hover:bg-[var(--hover)] lg:hidden"
+            className="grid h-9 w-9 place-items-center rounded-[9px] text-[var(--ink)] hover:bg-[#f0f2f7] lg:hidden"
           >
             <X size={18} />
           </button>
@@ -101,10 +101,10 @@ export function MainShell({ profile, globalId, conversations, children }: Props)
               className={`mb-0.5 flex items-center gap-2.5 rounded-[10px] px-2.5 py-2.5 text-sm font-bold ${
                 pathname === `/chat/${globalId}`
                   ? "bg-[var(--accent-soft)] text-[var(--accent)]"
-                  : "text-[var(--ink-soft)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]"
+                  : "text-[#4e5870] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]"
               }`}
             >
-              <span className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full bg-[var(--avatar-bg)] text-[13px] font-extrabold text-[var(--accent)]">
+              <span className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full bg-[#dfe6ff] text-[13px] font-extrabold text-[var(--accent)]">
                 #
               </span>
               <span className="truncate">Global chat</span>
@@ -121,10 +121,10 @@ export function MainShell({ profile, globalId, conversations, children }: Props)
                 className={`mb-0.5 flex items-center gap-2.5 rounded-[10px] px-2.5 py-2.5 text-sm font-bold ${
                   active
                     ? "bg-[var(--accent-soft)] text-[var(--accent)]"
-                    : "text-[var(--ink-soft)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]"
+                    : "text-[#4e5870] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]"
                 }`}
               >
-                <span className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full bg-[var(--avatar-bg)] text-[13px] font-extrabold text-[var(--accent)]">
+                <span className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full bg-[#dfe6ff] text-[13px] font-extrabold text-[var(--accent)]">
                   {label.slice(0, 1).toUpperCase()}
                 </span>
                 <span className="truncate">{label}</span>
@@ -135,7 +135,7 @@ export function MainShell({ profile, globalId, conversations, children }: Props)
 
         <div className="mt-auto border-t border-[var(--line)] px-3 py-3.5">
           <div className="flex items-center gap-2.5 px-1.5 pt-2 pb-3.5">
-            <span className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full bg-[var(--avatar-bg)] text-[13px] font-extrabold text-[var(--accent)]">
+            <span className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full bg-[#dfe6ff] text-[13px] font-extrabold text-[var(--accent)]">
               {initial}
             </span>
             <span className="min-w-0">
@@ -147,14 +147,14 @@ export function MainShell({ profile, globalId, conversations, children }: Props)
           <Link
             href="/users"
             onClick={closeMobile}
-            className="flex items-center gap-2.5 rounded-[9px] px-2.5 py-2.5 text-sm text-[var(--ink-soft)] hover:bg-[var(--hover)]"
+            className="flex items-center gap-2.5 rounded-[9px] px-2.5 py-2.5 text-sm text-[#525c73] hover:bg-[#f3f5f9]"
           >
             <Users size={16} /> ผู้ใช้งาน
           </Link>
           <Link
             href="/settings"
             onClick={closeMobile}
-            className="flex items-center gap-2.5 rounded-[9px] px-2.5 py-2.5 text-sm text-[var(--ink-soft)] hover:bg-[var(--hover)]"
+            className="flex items-center gap-2.5 rounded-[9px] px-2.5 py-2.5 text-sm text-[#525c73] hover:bg-[#f3f5f9]"
           >
             <Settings size={16} /> ตั้งค่า
           </Link>
@@ -162,7 +162,7 @@ export function MainShell({ profile, globalId, conversations, children }: Props)
             <Link
               href="/admin"
               onClick={closeMobile}
-              className="flex items-center gap-2.5 rounded-[9px] px-2.5 py-2.5 text-sm text-[var(--ink-soft)] hover:bg-[var(--hover)]"
+              className="flex items-center gap-2.5 rounded-[9px] px-2.5 py-2.5 text-sm text-[#525c73] hover:bg-[#f3f5f9]"
             >
               <Shield size={16} /> Admin
             </Link>
@@ -171,7 +171,7 @@ export function MainShell({ profile, globalId, conversations, children }: Props)
             type="button"
             onClick={logout}
             disabled={loggingOut}
-            className="flex w-full items-center gap-2.5 rounded-[9px] px-2.5 py-2.5 text-left text-sm text-[var(--ink-soft)] hover:bg-[var(--hover)]"
+            className="flex w-full items-center gap-2.5 rounded-[9px] px-2.5 py-2.5 text-left text-sm text-[#525c73] hover:bg-[#f3f5f9]"
           >
             <LogOut size={16} /> {loggingOut ? "กำลังออก..." : "ออกจากระบบ"}
           </button>
@@ -180,13 +180,13 @@ export function MainShell({ profile, globalId, conversations, children }: Props)
 
       {/* Main content */}
       <main className="w-full min-w-0">
-        <header className="flex h-[58px] items-center justify-between gap-2.5 border-b border-[var(--line)] bg-[var(--paper)] px-4 sm:h-16 sm:px-6 lg:px-[30px]">
+        <header className="flex h-[58px] items-center justify-between gap-2.5 border-b border-[var(--line)] bg-white px-4 sm:h-16 sm:px-6 lg:px-[30px]">
           <button
             type="button"
             aria-label="เปิดเมนู"
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen(true)}
-            className="grid h-9 w-9 place-items-center rounded-[9px] text-[var(--ink)] hover:bg-[var(--hover)] lg:hidden"
+            className="grid h-9 w-9 place-items-center rounded-[9px] text-[var(--ink)] hover:bg-[#f0f2f7] lg:hidden"
           >
             <Menu size={19} />
           </button>

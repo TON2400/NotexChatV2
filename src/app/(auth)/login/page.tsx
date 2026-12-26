@@ -48,7 +48,7 @@ export default function LoginPage() {
 
         <form onSubmit={submit} className="space-y-4">
           <div className="field grid gap-1.5">
-            <label htmlFor="username" className="text-[13px] font-bold text-[var(--ink-soft)]">Username</label>
+            <label htmlFor="username" className="text-[13px] font-bold text-[#394258]">Username</label>
             <input
               id="username"
               autoComplete="username"
@@ -58,7 +58,7 @@ export default function LoginPage() {
             />
           </div>
           <div className="field grid gap-1.5">
-            <label htmlFor="password" className="text-[13px] font-bold text-[var(--ink-soft)]">Password</label>
+            <label htmlFor="password" className="text-[13px] font-bold text-[#394258]">Password</label>
             <input
               id="password"
               type="password"

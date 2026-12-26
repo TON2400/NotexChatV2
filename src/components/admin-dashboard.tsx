@@ -121,7 +121,7 @@ export function AdminDashboard({ currentAdminId, initialUsers, initialInvites }:
 
   return (
     <div className="grid grid-cols-1 gap-[18px] lg:grid-cols-2">
-      <section className="rounded-xl border border-[var(--line)] bg-[var(--paper)] p-4 sm:p-5">
+      <section className="rounded-xl border border-[var(--line)] bg-white p-4 sm:p-5">
         <h3 className="mb-1 text-base font-bold">สร้าง invite key</h3>
         <p className="mb-4 text-[13px] leading-relaxed text-[var(--muted)]">
           เว้นว่างช่อง Key เพื่อให้ระบบสุ่มรหัสที่ปลอดภัยให้อัตโนมัติ
@@ -129,7 +129,7 @@ export function AdminDashboard({ currentAdminId, initialUsers, initialInvites }:
 
         <form onSubmit={createInvite} className="space-y-3.5">
           <div className="field grid gap-1.5">
-            <label htmlFor="invite-key" className="text-[13px] font-bold text-[var(--ink-soft)]">
+            <label htmlFor="invite-key" className="text-[13px] font-bold text-[#394258]">
               Key (ไม่บังคับ)
             </label>
             <input
@@ -140,7 +140,7 @@ export function AdminDashboard({ currentAdminId, initialUsers, initialInvites }:
             />
           </div>
           <div className="field grid gap-1.5">
-            <label htmlFor="invite-role" className="text-[13px] font-bold text-[var(--ink-soft)]">
+            <label htmlFor="invite-role" className="text-[13px] font-bold text-[#394258]">
               Role
             </label>
             <select
@@ -153,7 +153,7 @@ export function AdminDashboard({ currentAdminId, initialUsers, initialInvites }:
             </select>
           </div>
           <div className="field grid gap-1.5">
-            <label htmlFor="invite-max" className="text-[13px] font-bold text-[var(--ink-soft)]">
+            <label htmlFor="invite-max" className="text-[13px] font-bold text-[#394258]">
               Max uses
             </label>
             <input
@@ -167,7 +167,7 @@ export function AdminDashboard({ currentAdminId, initialUsers, initialInvites }:
             />
           </div>
           <div className="field grid gap-1.5">
-            <label htmlFor="invite-exp" className="text-[13px] font-bold text-[var(--ink-soft)]">
+            <label htmlFor="invite-exp" className="text-[13px] font-bold text-[#394258]">
               หมดอายุ (ไม่บังคับ)
             </label>
             <input
@@ -186,7 +186,7 @@ export function AdminDashboard({ currentAdminId, initialUsers, initialInvites }:
           <div className="form-success mt-3">
             <p className="m-0">{message}</p>
             {createdKey && (
-              <code className="mt-2 block break-all rounded bg-[var(--paper)] px-2.5 py-1.5 font-mono text-xs text-[var(--ink)] select-all">
+              <code className="mt-2 block break-all rounded bg-white px-2.5 py-1.5 font-mono text-xs text-[var(--ink)] select-all">
                 {createdKey}
               </code>
             )}
@@ -195,7 +195,7 @@ export function AdminDashboard({ currentAdminId, initialUsers, initialInvites }:
         {error && <p className="form-error mt-3">{error}</p>}
       </section>
 
-      <section className="rounded-xl border border-[var(--line)] bg-[var(--paper)] p-4 sm:p-5">
+      <section className="rounded-xl border border-[var(--line)] bg-white p-4 sm:p-5">
         <h3 className="mb-1 text-base font-bold">Invite keys</h3>
         <div className="mt-4 overflow-auto">
           <table className="w-full border-collapse whitespace-nowrap text-[13px]">
@@ -235,7 +235,7 @@ export function AdminDashboard({ currentAdminId, initialUsers, initialInvites }:
                           type="button"
                           disabled={busy}
                           onClick={() => toggleInvite(invite.id, !invite.disabled_at)}
-                          className="rounded-[7px] border border-[var(--line)] bg-[var(--paper)] px-2.5 py-1.5 text-[11px]"
+                          className="rounded-[7px] border border-[var(--line)] bg-white px-2.5 py-1.5 text-[11px]"
                         >
                           {invite.disabled_at ? "เปิดใช้" : "ปิดใช้"}
                         </button>
@@ -249,7 +249,7 @@ export function AdminDashboard({ currentAdminId, initialUsers, initialInvites }:
         </div>
       </section>
 
-      <section className="rounded-xl border border-[var(--line)] bg-[var(--paper)] p-4 sm:p-5 lg:col-span-2">
+      <section className="rounded-xl border border-[var(--line)] bg-white p-4 sm:p-5 lg:col-span-2">
         <h3 className="mb-1 text-base font-bold">ผู้ใช้ทั้งหมด</h3>
         <div className="mt-4 overflow-auto">
           <table className="w-full border-collapse whitespace-nowrap text-[13px]">
@@ -288,7 +288,7 @@ export function AdminDashboard({ currentAdminId, initialUsers, initialInvites }:
                           onClick={() =>
                             userAction(user.id, isDisabled ? "enable" : "disable")
                           }
-                          className="rounded-[7px] border border-[var(--line)] bg-[var(--paper)] px-2.5 py-1.5 text-[11px]"
+                          className="rounded-[7px] border border-[var(--line)] bg-white px-2.5 py-1.5 text-[11px]"
                         >
                           {isDisabled ? "เปิดใช้" : "ปิดใช้"}
                         </button>
@@ -302,7 +302,7 @@ export function AdminDashboard({ currentAdminId, initialUsers, initialInvites }:
                               user.role === "admin" ? "user" : "admin",
                             )
                           }
-                          className="rounded-[7px] border border-[var(--line)] bg-[var(--paper)] px-2.5 py-1.5 text-[11px]"
+                          className="rounded-[7px] border border-[var(--line)] bg-white px-2.5 py-1.5 text-[11px]"
                         >
                           {user.role === "admin" ? "ลดเป็น user" : "ตั้งเป็น admin"}
                         </button>
@@ -310,7 +310,7 @@ export function AdminDashboard({ currentAdminId, initialUsers, initialInvites }:
                           type="button"
                           disabled={busy || isSelf}
                           onClick={() => userAction(user.id, "delete")}
-                          className="rounded-[7px] border border-[var(--danger-border)] bg-[var(--danger-bg)] px-2.5 py-1.5 text-[11px] font-bold text-[var(--danger)]"
+                          className="rounded-[7px] border border-[#ffd7dd] bg-[#fff0f2] px-2.5 py-1.5 text-[11px] font-bold text-[var(--danger)]"
                         >
                           ลบ
                         </button>

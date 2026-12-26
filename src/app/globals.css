@@ -2,48 +2,13 @@
 
 :root {
   --ink: #172033;
-  --ink-soft: #394258;
   --muted: #6b7488;
   --line: #e8ebf1;
-  --input-border: #dfe3ec;
   --paper: #ffffff;
   --wash: #f6f7fb;
-  --hover: #f3f5f9;
-  --secondary-bg: #eef1f7;
-  --avatar-bg: #dfe6ff;
   --accent: #3157d5;
   --accent-soft: #edf1ff;
   --danger: #c94158;
-  --danger-bg: #fff0f2;
-  --danger-border: #ffd7dd;
-  --success: #18704b;
-  --success-bg: #eaf8f1;
-  --success-border: #c3efd9;
-  --auth-bg: linear-gradient(135deg, #f8f9fd 0%, #eef2ff 100%);
-  --card-shadow: 0 18px 60px #26345c18;
-}
-
-[data-theme="dark"] {
-  --ink: #eef2ff;
-  --ink-soft: #cbd5e1;
-  --muted: #94a3b8;
-  --line: #273248;
-  --input-border: #334155;
-  --paper: #161d2e;
-  --wash: #0f1523;
-  --hover: #1e2840;
-  --secondary-bg: #222c44;
-  --avatar-bg: #24335a;
-  --accent: #5b7fff;
-  --accent-soft: #1f2d52;
-  --danger: #ff6b81;
-  --danger-bg: #361b24;
-  --danger-border: #5c2837;
-  --success: #52d197;
-  --success-bg: #152f26;
-  --success-border: #235040;
-  --auth-bg: linear-gradient(135deg, #0d1220 0%, #151e34 100%);
-  --card-shadow: 0 18px 60px #00000055;
 }
 
 @layer base {
@@ -73,14 +38,14 @@
   display: grid;
   place-items: center;
   padding: calc(32px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom));
-  background: var(--auth-bg);
+  background: linear-gradient(135deg, #f8f9fd 0%, #eef2ff 100%);
 }
 
 .auth-card {
   width: min(420px, 100%);
   background: var(--paper);
   border: 1px solid var(--line);
-  box-shadow: var(--card-shadow);
+  box-shadow: 0 18px 60px #26345c18;
   padding: 34px;
   border-radius: 18px;
 }
@@ -89,11 +54,11 @@
 .field textarea,
 .field select {
   width: 100%;
-  border: 1px solid var(--input-border);
+  border: 1px solid #dfe3ec;
   border-radius: 10px;
   padding: 11px 12px;
   color: var(--ink);
-  background: var(--paper);
+  background: #fff;
   outline: none;
   transition: border-color 0.15s, box-shadow 0.15s;
 }
@@ -102,7 +67,7 @@
 .field textarea:focus,
 .field select:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px #3157d526;
+  box-shadow: 0 0 0 3px #3157d51a;
 }
 
 .primary-button {
@@ -115,7 +80,7 @@
 }
 
 .secondary-button {
-  background: var(--secondary-bg);
+  background: #eef1f7;
   color: var(--ink);
   border: 0;
   border-radius: 10px;
@@ -124,7 +89,7 @@
 }
 
 .danger-button {
-  background: var(--danger-bg);
+  background: #fff0f2;
   color: var(--danger);
   border: 0;
   border-radius: 10px;
@@ -134,17 +99,17 @@
 
 .form-error {
   color: var(--danger);
-  background: var(--danger-bg);
-  border: 1px solid var(--danger-border);
+  background: #fff1f3;
+  border: 1px solid #ffd7dd;
   padding: 10px 12px;
   border-radius: 9px;
   font-size: 13px;
 }
 
 .form-success {
-  color: var(--success);
-  background: var(--success-bg);
-  border: 1px solid var(--success-border);
+  color: #18704b;
+  background: #eaf8f1;
+  border: 1px solid #c3efd9;
   padding: 10px 12px;
   border-radius: 9px;
   font-size: 13px;
@@ -155,12 +120,12 @@
   font-weight: 800;
   padding: 4px 8px;
   border-radius: 999px;
-  background: var(--success-bg);
-  color: var(--success);
+  background: #edf8f2;
+  color: #18704b;
 }
 
 .status-pill.disabled {
-  background: var(--danger-bg);
+  background: #fff0f2;
   color: var(--danger);
 }
 
