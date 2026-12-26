@@ -49,7 +49,7 @@ export default function RegisterPage() {
 
         <form onSubmit={submit} className="space-y-4">
           <div className="field grid gap-1.5">
-            <label htmlFor="username" className="text-[13px] font-bold text-[#394258]">Username</label>
+            <label htmlFor="username" className="text-[13px] font-bold text-[var(--ink-soft)]">Username</label>
             <input
               id="username"
               autoComplete="username"
@@ -61,7 +61,7 @@ export default function RegisterPage() {
             />
           </div>
           <div className="field grid gap-1.5">
-            <label htmlFor="password" className="text-[13px] font-bold text-[#394258]">Password</label>
+            <label htmlFor="password" className="text-[13px] font-bold text-[var(--ink-soft)]">Password</label>
             <input
               id="password"
               type="password"
@@ -74,7 +74,7 @@ export default function RegisterPage() {
             />
           </div>
           <div className="field grid gap-1.5">
-            <label htmlFor="invite" className="text-[13px] font-bold text-[#394258]">Invite key</label>
+            <label htmlFor="invite" className="text-[13px] font-bold text-[var(--ink-soft)]">Invite key</label>
             <input
               id="invite"
               value={inviteKey}

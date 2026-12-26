@@ -21,9 +21,14 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
+const themeScript = `(function(){try{var t=localStorage.getItem('notex-theme');if(t==='dark'||t==='light'){document.documentElement.dataset.theme=t;}}catch(e){}})();`;
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="th" className={`${inter.variable} ${notoThai.variable}`}>
+    <html lang="th" className={`${inter.variable} ${notoThai.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>{children}</body>
     </html>
   );
