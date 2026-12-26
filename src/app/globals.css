@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #172033;
+  --muted: #6b7488;
+  --line: #e8ebf1;
+  --paper: #ffffff;
+  --wash: #f6f7fb;
+  --accent: #3157d5;
+  --accent-soft: #edf1ff;
+  --danger: #c94158;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    min-height: 100%;
+    background: var(--wash);
+    color: var(--ink);
+    font-family: var(--font-inter), var(--font-noto-thai), ui-sans-serif, system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+.auth-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: calc(32px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom));
+  background: linear-gradient(135deg, #f8f9fd 0%, #eef2ff 100%);
+}
+
+.auth-card {
+  width: min(420px, 100%);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 60px #26345c18;
+  padding: 34px;
+  border-radius: 18px;
+}
+
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  border: 1px solid #dfe3ec;
+  border-radius: 10px;
+  padding: 11px 12px;
+  color: var(--ink);
+  background: #fff;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px #3157d51a;
+}
+
+.primary-button {
+  background: var(--accent);
+  color: #fff;
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 15px;
+  font-weight: 700;
+}
+
+.secondary-button {
+  background: #eef1f7;
+  color: var(--ink);
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 15px;
+  font-weight: 700;
+}
+
+.danger-button {
+  background: #fff0f2;
+  color: var(--danger);
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 15px;
+  font-weight: 700;
+}
+
+.form-error {
+  color: var(--danger);
+  background: #fff1f3;
+  border: 1px solid #ffd7dd;
+  padding: 10px 12px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+.form-success {
+  color: #18704b;
+  background: #eaf8f1;
+  border: 1px solid #c3efd9;
+  padding: 10px 12px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+.status-pill {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #edf8f2;
+  color: #18704b;
+}
+
+.status-pill.disabled {
+  background: #fff0f2;
+  color: var(--danger);
+}
+
+@media (max-width: 420px) {
+  .auth-card {
+    padding: 26px 20px;
+  }
+}
