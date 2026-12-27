@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { FormEvent, memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { mergeMessages } from "@/lib/chat/messages";
 import { apiFetch } from "@/lib/http";
 import { createBrowserSupabase } from "@/lib/supabase/client";
@@ -14,6 +14,62 @@ type Props = {
   initialMessages: Message[];
   initialHasMore: boolean;
 };
+
+const MessageBubble = memo(function MessageBubble({
+  message,
+  own,
+}: {
+  message: Message;
+  own: boolean;
+}) {
+  const author = own ? "คุณ" : message.sender_name || "ผู้ใช้";
+  const time = new Date(message.created_at).toLocaleTimeString("th-TH", {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+
+  return (
+    <article
+      className={`flex max-w-[92%] items-end gap-2 sm:max-w-[80%] ${own ? "ml-auto flex-row-reverse" : ""}`}
+    >
+      <span className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full bg-[#dfe6ff] text-[13px] font-extrabold text-[var(--accent)]">
+        {(message.sender_name || "?").slice(0, 1).toUpperCase()}
+      </span>
+      <div
+        className={`max-w-full px-3 py-2.5 shadow-[0_2px_8px_#18213a08] ${
+          own
+            ? "rounded-[14px_14px_4px_14px] border border-[var(--accent)] bg-[var(--accent)] text-white"
+            : "rounded-[14px_14px_14px_4px] border border-[var(--line)] bg-white"
+        }`}
+      >
+        <div
+          className={`mb-1 text-[11px] font-extrabold ${
+            own ? "text-[#dfe6ff]" : "text-[var(--accent)]"
+          }`}
+        >
+          {author}
+        </div>
+        <div className="break-words whitespace-pre-wrap text-[13px] leading-[1.45] sm:text-sm">
+          {message.content}
+        </div>
+        <time
+          className={`mt-1 block text-[10px] sm:hidden ${
+            own ? "text-right text-[#dfe6ff]" : "text-[var(--muted)]"
+          }`}
+        >
+          {time}
+        </time>
+      </div>
+      <time
+        className={`hidden whitespace-nowrap pb-0.5 text-[10px] sm:block ${
+          own ? "text-[#8790a5]" : "text-[var(--muted)]"
+        }`}
+      >
+        {time}
+      </time>
+    </article>
+  );
+});
 
 export function ChatRoom({
   conversationId,
@@ -202,55 +258,7 @@ export function ChatRoom({
           <div className="flex flex-col gap-3.5">
             {messages.map((message) => {
               const own = message.sender_id === currentUserId;
-              const author = own ? "คุณ" : message.sender_name || "ผู้ใช้";
-              const time = new Date(message.created_at).toLocaleTimeString("th-TH", {
-                hour: "2-digit",
-                minute: "2-digit",
-              });
-              return (
-                <article
-                  key={message.id}
-                  className={`flex max-w-[92%] items-end gap-2 sm:max-w-[80%] ${
-                    own ? "ml-auto flex-row-reverse" : ""
-                  }`}
-                >
-                  <span className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full bg-[#dfe6ff] text-[13px] font-extrabold text-[var(--accent)]">
-                    {(message.sender_name || "?").slice(0, 1).toUpperCase()}
-                  </span>
-                  <div
-                    className={`max-w-full px-3 py-2.5 shadow-[0_2px_8px_#18213a08] ${
-                      own
-                        ? "rounded-[14px_14px_4px_14px] border border-[var(--accent)] bg-[var(--accent)] text-white"
-                        : "rounded-[14px_14px_14px_4px] border border-[var(--line)] bg-white"
-                    }`}
-                  >
-                    <div
-                      className={`mb-1 text-[11px] font-extrabold ${
-                        own ? "text-[#dfe6ff]" : "text-[var(--accent)]"
-                      }`}
-                    >
-                      {author}
-                    </div>
-                    <div className="break-words whitespace-pre-wrap text-[13px] leading-[1.45] sm:text-sm">
-                      {message.content}
-                    </div>
-                    <time
-                      className={`mt-1 block text-[10px] sm:hidden ${
-                        own ? "text-right text-[#dfe6ff]" : "text-[var(--muted)]"
-                      }`}
-                    >
-                      {time}
-                    </time>
-                  </div>
-                  <time
-                    className={`hidden whitespace-nowrap pb-0.5 text-[10px] sm:block ${
-                      own ? "text-[#8790a5]" : "text-[var(--muted)]"
-                    }`}
-                  >
-                    {time}
-                  </time>
-                </article>
-              );
+              return <MessageBubble key={message.id} message={message} own={own} />;
             })}
           </div>
         )}

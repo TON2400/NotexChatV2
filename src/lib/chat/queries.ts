@@ -7,16 +7,10 @@ export async function loadSidebarData(userId: string): Promise<{
 }> {
   const admin = createAdminClient();
 
-  const [{ data: globalRow }, { data: myMemberships }, { data: profiles }] = await Promise.all([
+  const [{ data: globalRow }, { data: myMemberships }] = await Promise.all([
     admin.from("conversations").select("id").eq("type", "global").maybeSingle(),
     admin.from("conversation_members").select("conversation_id").eq("user_id", userId),
-    admin.from("profiles").select("id, username, display_name").is("disabled_at", null),
   ]);
-
-  const userMap = new Map<string, PublicProfile>();
-  for (const p of (profiles ?? []) as PublicProfile[]) {
-    userMap.set(p.id, p);
-  }
 
   const convIds = (myMemberships ?? []).map((m) => m.conversation_id as string);
   let conversations: ConversationSummary[] = [];
@@ -36,9 +30,26 @@ export async function loadSidebarData(userId: string): Promise<{
         .neq("user_id", userId),
     ]);
 
+    const directConversationIds = new Set((directConvs ?? []).map((conversation) => conversation.id as string));
     const otherMap = new Map<string, string>();
     for (const m of otherMembers ?? []) {
-      otherMap.set(m.conversation_id as string, m.user_id as string);
+      const conversationId = m.conversation_id as string;
+      if (directConversationIds.has(conversationId)) {
+        otherMap.set(conversationId, m.user_id as string);
+      }
+    }
+
+    const otherUserIds = [...new Set(otherMap.values())];
+    const { data: profiles } = otherUserIds.length
+      ? await admin
+          .from("profiles")
+          .select("id, username, display_name")
+          .is("disabled_at", null)
+          .in("id", otherUserIds)
+      : { data: [] };
+    const userMap = new Map<string, PublicProfile>();
+    for (const profile of (profiles ?? []) as PublicProfile[]) {
+      userMap.set(profile.id, profile);
     }
 
     conversations = ((directConvs ?? []) as Conversation[]).map((conv) => ({
