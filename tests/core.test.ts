@@ -66,6 +66,48 @@ describe("chat helpers", () => {
     );
     assert.equal(merged[1].content, "second-updated");
   });
+
+  it("appends ordered realtime messages and updates duplicate rows without reordering", () => {
+    const first = {
+      id: "a",
+      created_at: "2026-01-01T00:00:00.000Z",
+      conversation_id: U1,
+      sender_id: U1,
+      sender_name: "A",
+      content: "first",
+      expires_at: "2027-01-01T00:00:00.000Z",
+    };
+    const second = { ...first, id: "b", content: "second" };
+    const updatedFirst = { ...first, content: "first updated" };
+    const existing = [first];
+
+    const merged = mergeMessages(existing, [updatedFirst, second]);
+    assert.deepEqual(merged.map((message) => message.id), ["a", "b"]);
+    assert.equal(merged[0].content, "first updated");
+    assert.equal(merged[1], second);
+  });
+
+  it("falls back to sorted merging for out-of-order pages and preserves the existing array for empty batches", () => {
+    const makeMessage = (id: string, createdAt: string) => ({
+      id,
+      created_at: createdAt,
+      conversation_id: U1,
+      sender_id: U1,
+      sender_name: "A",
+      content: id,
+      expires_at: "2027-01-01T00:00:00.000Z",
+    });
+    const first = makeMessage("a", "2026-01-01T00:00:00.000Z");
+    const second = makeMessage("b", "2026-01-01T00:00:01.000Z");
+    const third = makeMessage("c", "2026-01-01T00:00:02.000Z");
+    const existing = [second, third];
+
+    assert.strictEqual(mergeMessages(existing, []), existing);
+    assert.deepEqual(
+      mergeMessages(existing, [first, second]).map((message) => message.id),
+      ["a", "b", "c"],
+    );
+  });
 });
 
 describe("validation schemas", () => {
