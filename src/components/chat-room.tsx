@@ -18,9 +18,13 @@ type Props = {
 const MessageBubble = memo(function MessageBubble({
   message,
   own,
+  animate,
+  onAnimationEnd,
 }: {
   message: Message;
   own: boolean;
+  animate: boolean;
+  onAnimationEnd: () => void;
 }) {
   const author = own ? "คุณ" : message.sender_name || "ผู้ใช้";
   const time = new Date(message.created_at).toLocaleTimeString("th-TH", {
@@ -30,7 +34,8 @@ const MessageBubble = memo(function MessageBubble({
 
   return (
     <article
-      className={`flex max-w-[92%] items-end gap-2 sm:max-w-[80%] ${own ? "ml-auto flex-row-reverse" : ""}`}
+      onAnimationEnd={animate ? onAnimationEnd : undefined}
+      className={`flex max-w-[92%] items-end gap-2 sm:max-w-[80%] ${own ? "ml-auto flex-row-reverse" : ""} ${animate ? "message-enter" : ""}`}
     >
       <span className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full bg-[#dfe6ff] text-[13px] font-extrabold text-[var(--accent)]">
         {(message.sender_name || "?").slice(0, 1).toUpperCase()}
@@ -87,6 +92,7 @@ export function ChatRoom({
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
   const [connected, setConnected] = useState(false);
+  const [animatedMessageId, setAnimatedMessageId] = useState<string | null>(null);
 
   const sendingRef = useRef(false);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -132,6 +138,7 @@ export function ChatRoom({
 
           const el = scrollRef.current;
           const nearBottom = el ? el.scrollHeight - el.scrollTop - el.clientHeight < 120 : true;
+          setAnimatedMessageId(row.id);
           setMessages((current) => mergeMessages(current, [row]));
           if (nearBottom) requestAnimationFrame(scrollToBottom);
         },
@@ -198,6 +205,7 @@ export function ChatRoom({
         return;
       }
       setDraft("");
+      setAnimatedMessageId(res.data.message.id);
       setMessages((current) => mergeMessages(current, [res.data.message]));
       requestAnimationFrame(scrollToBottom);
     } finally {
@@ -258,7 +266,17 @@ export function ChatRoom({
           <div className="flex flex-col gap-3.5">
             {messages.map((message) => {
               const own = message.sender_id === currentUserId;
-              return <MessageBubble key={message.id} message={message} own={own} />;
+              return (
+                <MessageBubble
+                  key={message.id}
+                  message={message}
+                  own={own}
+                  animate={animatedMessageId === message.id}
+                  onAnimationEnd={() => {
+                    setAnimatedMessageId((current) => (current === message.id ? null : current));
+                  }}
+                />
+              );
             })}
           </div>
         )}

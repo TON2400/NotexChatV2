@@ -30,6 +30,11 @@
     opacity: 0.55;
     cursor: not-allowed;
   }
+
+  button,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
 }
 
 .auth-page {
@@ -77,6 +82,7 @@
   border-radius: 10px;
   padding: 11px 15px;
   font-weight: 700;
+  transition: transform 100ms ease, background-color 150ms ease, opacity 150ms ease;
 }
 
 .secondary-button {
@@ -86,6 +92,7 @@
   border-radius: 10px;
   padding: 11px 15px;
   font-weight: 700;
+  transition: transform 100ms ease, background-color 150ms ease, opacity 150ms ease;
 }
 
 .danger-button {
@@ -95,6 +102,40 @@
   border-radius: 10px;
   padding: 11px 15px;
   font-weight: 700;
+  transition: transform 100ms ease, background-color 150ms ease, opacity 150ms ease;
+}
+
+.primary-button:active:not(:disabled),
+.secondary-button:active:not(:disabled),
+.danger-button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.message-enter {
+  animation: message-enter 160ms ease-out both;
+}
+
+@keyframes message-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 .form-error {
