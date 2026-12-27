@@ -34,6 +34,7 @@ const MessageBubble = memo(function MessageBubble({
 
   return (
     <article
+      data-message-id={message.id}
       onAnimationEnd={animate ? onAnimationEnd : undefined}
       className={`flex max-w-[92%] items-end gap-2 sm:max-w-[80%] ${own ? "ml-auto flex-row-reverse" : ""} ${animate ? "message-enter" : ""}`}
     >
@@ -96,6 +97,9 @@ export function ChatRoom({
 
   const sendingRef = useRef(false);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const conversationRef = useRef(conversationId);
+  conversationRef.current = conversationId;
 
   const scrollToBottom = useCallback(() => {
     const el = scrollRef.current;
@@ -106,17 +110,29 @@ export function ChatRoom({
     setMessages(initialMessages);
     setHasMore(initialHasMore);
     setError("");
+    setAnimatedMessageId(null);
     requestAnimationFrame(scrollToBottom);
   }, [conversationId, initialMessages, initialHasMore, scrollToBottom]);
+
+  useEffect(() => {
+    const textarea = textareaRef.current;
+    if (!textarea) return;
+    textarea.style.height = "auto";
+    textarea.style.height = `${Math.min(textarea.scrollHeight, 120)}px`;
+  }, [draft]);
 
   const syncLatest = useCallback(async () => {
     const res = await apiFetch<{ messages: Message[] }>(
       `/api/messages?conversationId=${encodeURIComponent(conversationId)}&mode=latest`,
     );
+    if (conversationRef.current !== conversationId) return;
     if (res.ok) {
+      const el = scrollRef.current;
+      const nearBottom = el ? el.scrollHeight - el.scrollTop - el.clientHeight < 120 : true;
       setMessages((current) => mergeMessages(current, res.data.messages));
+      if (nearBottom) requestAnimationFrame(scrollToBottom);
     }
-  }, [conversationId]);
+  }, [conversationId, scrollToBottom]);
 
   // Supabase Realtime subscription (RLS enforced server-side)
   useEffect(() => {
@@ -168,19 +184,38 @@ export function ChatRoom({
     const el = scrollRef.current;
     const prevScrollHeight = el?.scrollHeight ?? 0;
     const prevScrollTop = el?.scrollTop ?? 0;
+    const viewportTop = el?.getBoundingClientRect().top ?? 0;
+    const anchor = Array.from(el?.querySelectorAll<HTMLElement>("[data-message-id]") ?? []).find(
+      (node) => node.getBoundingClientRect().bottom > viewportTop,
+    );
+    const anchorId = anchor?.dataset.messageId;
+    const anchorTop = anchor ? anchor.getBoundingClientRect().top - viewportTop : 0;
 
     try {
       const res = await apiFetch<{ messages: Message[]; hasMore: boolean }>(
         `/api/messages?conversationId=${encodeURIComponent(conversationId)}&beforeCreatedAt=${encodeURIComponent(oldest.created_at)}&beforeId=${encodeURIComponent(oldest.id)}&mode=older`,
       );
       if (!res.ok) {
+        if (conversationRef.current !== conversationId) return;
         setError(res.error);
         return;
       }
+      if (conversationRef.current !== conversationId) return;
       setMessages((current) => mergeMessages(res.data.messages, current));
       setHasMore(res.data.hasMore);
       requestAnimationFrame(() => {
-        if (el) el.scrollTop = el.scrollHeight - prevScrollHeight + prevScrollTop;
+        if (!el) return;
+        if (anchorId) {
+          const currentAnchor = Array.from(
+            el.querySelectorAll<HTMLElement>("[data-message-id]"),
+          ).find((node) => node.dataset.messageId === anchorId);
+          if (currentAnchor) {
+            const currentTop = currentAnchor.getBoundingClientRect().top - el.getBoundingClientRect().top;
+            el.scrollTop += currentTop - anchorTop;
+            return;
+          }
+        }
+        el.scrollTop = el.scrollHeight - prevScrollHeight + prevScrollTop;
       });
     } finally {
       setLoadingOlder(false);
@@ -200,6 +235,7 @@ export function ChatRoom({
         method: "POST",
         body: JSON.stringify({ conversationId, content }),
       });
+      if (conversationRef.current !== conversationId) return;
       if (!res.ok) {
         setError(res.error);
         return;
@@ -285,13 +321,14 @@ export function ChatRoom({
       <div className="border-t border-[var(--line)] bg-white px-4 pt-3 pb-[calc(14px+env(safe-area-inset-bottom))] sm:px-7 lg:px-[max(16px,calc((100%-760px)/2))]">
         <form onSubmit={send} className="flex items-end gap-2.5">
           <textarea
+            ref={textareaRef}
             aria-label="ข้อความ"
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             onKeyDown={onKeyDown}
             maxLength={2000}
             placeholder="เขียนข้อความ..."
-            className="min-h-[44px] max-h-[120px] min-w-0 flex-1 resize-y rounded-xl border border-[#dfe3ec] px-3 py-2.5 outline-none focus:border-[var(--accent)] focus:shadow-[0_0_0_3px_#3157d51a]"
+            className="min-h-[44px] max-h-[120px] min-w-0 flex-1 resize-none overflow-y-auto rounded-xl border border-[#dfe3ec] px-3 py-2.5 outline-none transition-[border-color,box-shadow] duration-150 focus:border-[var(--accent)] focus:shadow-[0_0_0_3px_#3157d51a]"
           />
           <button
             type="submit"
